@@ -84,7 +84,7 @@ onBeforeUnmount(() => {
         >{{ lang.glyph }}</button>
       </li>
     </ul>
-    <p class="langs-note"><span aria-hidden="true">*</span> languages I speak</p>
+    <p class="langs-note"><span aria-hidden="true">*</span> languages I know</p>
     </div>
 
     <p class="statement a" style="--d: 0.55s">
