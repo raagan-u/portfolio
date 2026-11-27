@@ -22,7 +22,7 @@ export const featured = [
     kind: 'strings',
     blurb:
       'Browser-based guitar practice with live pitch detection, an interactive fretboard, and real-time note sharing over WebSockets.',
-    why: "Built because I wanted to play a guitar game with a friend and couldn't find one, so I built my own.",
+    why: "I wanted to play a guitar game with my friend and couldn't find one, so I built my own.",
     tags: ['Rust', 'React', 'Web Audio', 'WebSockets'],
     links: [
       { label: 'Visit', href: 'https://twelvestrings.xyz', external: true },
