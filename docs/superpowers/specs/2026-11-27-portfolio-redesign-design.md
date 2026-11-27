@@ -15,7 +15,7 @@ Primary visitors: people hiring, and investors. First impression to create: **ca
 2. A look that is light and warm: **no black, no pixel font**. People should feel better looking at it.
 3. Show the care-and-meaning philosophy through the two quotes.
 4. Present flagship work first: **ctrld, Twelvestrings, Seri Protocol**.
-5. Show range through a "how I work" section instead of a tech-logo grid.
+5. Show range through a grouped "What I've worked with" section, with an icon for every item, instead of a bare tech-logo grid.
 6. FroMH stays its own beige/editorial product world and is linked from the portfolio as a sibling.
 
 ## Non-goals
@@ -50,22 +50,30 @@ Primary visitors: people hiring, and investors. First impression to create: **ca
 ### Visual identity (Raagan chose "C. Blush and cocoa")
 
 - Background warm cream `#fbf3ee`; ink cocoa `#3a2e2b`; accent dusty rose `#c98f84`; secondary accent soft sage `#9fb3a0`; hairline rules `#e6d3c8`. Exact values and a muted-text token are the builder's call within this feel.
-- Type: **Satoshi** (Fontshare) for the name, nav, labels, tags and body; a light serif (Fraunces, Google Fonts) for the statement, quote and project titles. The approved mockup is `.superpowers/brainstorm/56879-1795789769/content/hero-work-v5.html`.
+- Type: **Satoshi** (Fontshare, name in Bold 700) for the name, nav, labels, tags and body; a light serif (Fraunces, Google Fonts) for the statement, quote and project titles. The approved mockup is `.superpowers/brainstorm/56879-1795789769/content/hero-work-v5.html` (an early reference; the shipped page has since gained the language switcher, motion and the grouped toolbox).
 - Generous whitespace, thin rules, pill buttons, slow fade/rise reveals in the spirit of FroMH's `data-reveal`.
 - Dark mode toggle and `useTheme` are **removed**: no black, light only. (Builder's call: remove the toggle UI and `html.dark` styling; flag if FroMH needs the dark variables.)
 - The `_` cursor and DotGothic16 font are dropped.
 
 ### Page structure (single scroll, anchor nav)
 
-1. **Hero:** "Raagan U" on a single line, large, in Satoshi Black (U in rose); no decorative circle or location; one-line statement; "See the work" button.
-2. **Quote:** the care-and-meaning line, large and quiet (see Quotes).
-3. **Selected work:** ctrld, Twelvestrings, Seri Protocol, each with a short why-it-exists line and links.
-4. **How I work:** prose on research, UI/UX, building, backend review, founding.
-5. **More work:** remaining projects as a compact list (zAppIt, JavaCard Playground, Wallet-rs, Garden-TUI, Particle-PartiSync, plus contributions: Merry, Blockchain).
+1. **Hero:** "Raagan U" on a single line in Satoshi Bold 700 (U in rose), letter-by-letter entrance, then a soft wave every 8 seconds; a row of six language glyphs under it with the note "* languages I know"; one-line statement; Research → Design → Build → Review line; "See the work" button. No decorative circle or location.
+2. **Learning line:** "Ownership gets a product built. Purpose and care take it a step further." under the label "What the last two years taught me", revealed word by word.
+3. **Selected work:** ctrld, Twelvestrings, Seri Protocol. Each has a visual, a blurb, a first-person "Built because…" line, tags and links.
+4. **What I've worked with:** groups, each item with an icon: Backend, Blockchain & smart contracts, Web & mobile, Design & product (Figma, UI/UX design, Market research), and Exploring for fun (Unity, Hardware, JavaCard).
+5. **More work:** Particle-PartiSync, zAppIt, SimplMempl (hand-written, no AI-generated code), JavaCard Playground, Wallet-rs, Garden-TUI, plus contributions Merry and Blockchain.
 6. **About:** short bio, social links, contact.
 7. **FroMH door:** link to `/fromh` with the Scorsese quote.
 
-A thin, soft navigation links the sections and FroMH. Mobile gets a simple version.
+The nav is sticky and reads "Currently at Garden Finance ↗" on the left with Work, Worked with, About and FroMH on the right. The section in view is underlined. A thin rose progress line runs along the top of the page.
+
+### Name languages
+
+Six glyphs sit under the name, listed alphabetically by English name so the order implies no preference: English, Hindi, Kannada, Malayalam, Tamil, Telugu. Each glyph is the first letter of the language's own name in its own script. **Clicking** a glyph re-renders the name in that language with the letter-by-letter animation, and it stays until another glyph is clicked. The page opens in English. Spellings (confirmed by Raagan) are in `src/data/languages.js`. Small Noto font subsets load when the browser is idle. The heading's accessible label stays "Raagan U".
+
+### Motion
+
+Calm and purposeful, never decorative. Page-wide: fade-up reveals with small staggers, a scroll progress line, scroll-spy nav, a route fade between the portfolio and FroMH. Specific: hero name entrance and wave, word-by-word learning line, project visuals that mirror what each project does (ctrld caret, Twelvestrings plucked strings, Seri rings converging on a price), chips popping in, hover lifts. All animation is disabled under `prefers-reduced-motion`.
 
 ### Quotes
 
@@ -94,4 +102,4 @@ Before porting to Vue, mock up the hero and selected-work sections in the browse
 
 ## Left to the builder
 
-- Exact colour/type values and spacing scale, section copy for "How I work" and the one-line hero statement (drafted for Raagan's review, not invented facts), component split, animation details, mobile nav pattern, favicon/title tweaks, and whether to keep or retire `useTypeOnScroll`.
+- Exact colour/type values and spacing scale, component split, exact animation timings, mobile nav pattern and favicon/title tweaks. (`useTypeOnScroll` and the dark mode were retired.)
