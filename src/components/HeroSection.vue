@@ -1,29 +1,55 @@
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue';
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
+import { languages, DEFAULT_LANG, preloadLanguageFonts, splitGraphemes } from '../data/languages';
 
 // The name arrives letter by letter, then a soft wave passes through it every WAVE_EVERY_MS.
-const LETTERS = Array.from('Raagan\u00a0U');
+// Hovering a language glyph re-renders the name in that language.
 const WAVE_EVERY_MS = 8000;
 const STEP = 0.07;
 
+const current = ref(DEFAULT_LANG);
+const language = computed(() => languages[current.value]);
+const letters = computed(() => splitGraphemes(language.value.text, language.value.code));
+const maskStyle = computed(() => (language.value.font ? { fontFamily: `"${language.value.font}", var(--font-sans)` } : {}));
+
 const entered = ref(false);
 const waving = ref(false);
+const fresh = ref(false);
 let timers = [];
 let interval = 0;
 
 const wave = () => {
   if (!entered.value || document.hidden) return;
   waving.value = true;
-  timers.push(setTimeout(() => { waving.value = false; }, 900 + LETTERS.length * STEP * 1000));
+  timers.push(setTimeout(() => { waving.value = false; }, 900 + letters.value.length * STEP * 1000));
+};
+
+const setLang = (i) => {
+  if (i === current.value) return;
+  current.value = i;
+  if (!entered.value) return;
+  fresh.value = true;
+  timers.push(setTimeout(() => { fresh.value = false; }, 1100 + letters.value.length * STEP * 1000));
+};
+
+const resetLang = () => setLang(DEFAULT_LANG);
+// Touch keeps the chosen language until another glyph (or English) is tapped; only a mouse leaving resets it.
+const onPointerLeave = (e) => {
+  if (e.pointerType === 'mouse') resetLang();
+};
+const onFocusOut = (e) => {
+  if (!e.currentTarget.contains(e.relatedTarget)) resetLang();
 };
 
 onMounted(() => {
+  const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1500));
+  idle(preloadLanguageFonts);
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     entered.value = true;
     return;
   }
   // The first wave follows the entrance straight away; after that it repeats every WAVE_EVERY_MS.
-  timers.push(setTimeout(() => { entered.value = true; wave(); }, 700 + LETTERS.length * STEP * 1000));
+  timers.push(setTimeout(() => { entered.value = true; wave(); }, 700 + letters.value.length * STEP * 1000));
   interval = setInterval(wave, WAVE_EVERY_MS);
 });
 
@@ -37,9 +63,38 @@ onBeforeUnmount(() => {
   <header id="top" class="hero">
     <p class="eyebrow a" style="--d: 0.1s">Product builder</p>
     <h1 class="name" aria-label="Raagan U">
-      <span class="mask" :class="{ entered, waving }" aria-hidden="true"><span
-        v-for="(ch, i) in LETTERS" :key="i" class="l" :class="{ u: i === LETTERS.length - 1 }" :style="{ '--i': i }">{{ ch }}</span></span>
+      <span
+        class="mask"
+        :class="{ entered, waving, fresh }"
+        :lang="language.code"
+        :style="maskStyle"
+        aria-hidden="true"
+      ><span
+        v-for="(ch, i) in letters"
+        :key="language.code + i"
+        class="l"
+        :class="{ u: i === letters.length - 1 }"
+        :style="{ '--i': i }"
+      >{{ ch }}</span></span>
     </h1>
+
+    <ul class="langs a" style="--d: 0.9s" aria-label="Show my name in another language" @pointerleave="onPointerLeave" @focusout="onFocusOut">
+      <li v-for="(lang, i) in languages" :key="lang.code">
+        <button
+          type="button"
+          class="lang"
+          :class="{ on: current === i }"
+          :lang="lang.code"
+          :aria-label="`Show my name in ${lang.name}`"
+          :aria-pressed="current === i"
+          :style="lang.font ? { fontFamily: `'${lang.font}', var(--font-sans)` } : {}"
+          @pointerenter="setLang(i)"
+          @focus="setLang(i)"
+          @click="setLang(i)"
+        >{{ lang.glyph }}</button>
+      </li>
+    </ul>
+
     <p class="statement a" style="--d: 0.55s">
       I build products that <em>mean</em> something to the people they're for, from the first
       question to the shipped app.
@@ -70,7 +125,7 @@ onBeforeUnmount(() => {
   line-height: 0.92;
   letter-spacing: -0.04em;
 }
-.mask { display: block; overflow: hidden; padding: 0.06em 0 0.14em; margin: -0.06em 0 -0.14em; }
+.mask { display: block; overflow: hidden; padding: 0.18em 0 0.28em; margin: -0.18em 0 -0.28em; }
 .l { display: inline-block; animation: rise 1.1s var(--ease) both; animation-delay: calc(0.2s + var(--i) * 0.07s); }
 .u { color: var(--rose); }
 @keyframes rise { from { transform: translateY(108%); } to { transform: none; } }
@@ -82,17 +137,35 @@ onBeforeUnmount(() => {
   40% { transform: translateY(-0.06em); color: var(--rose); }
 }
 .mask.entered.waving .u { animation-name: wave-u; }
+/* A new language rises in letter by letter. Must come after the wave rules. */
+.mask.entered.fresh .l { animation: rise 1s var(--ease) both; animation-delay: calc(var(--i) * 0.07s); }
 @keyframes wave-u {
   0%, 100% { transform: none; }
   40% { transform: translateY(-0.06em); }
 }
+.langs { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.lang {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font: 500 14px/1 var(--font-sans);
+  cursor: pointer;
+  transition: color 0.25s, border-color 0.25s, background 0.25s, transform 0.4s var(--ease);
+}
+.lang:hover, .lang:focus-visible { color: var(--ink); border-color: var(--rose); transform: translateY(-2px); }
+.lang.on { color: var(--bg); background: var(--rose-deep); border-color: var(--rose-deep); }
 .statement {
   font-family: var(--font-display);
   font-weight: 300;
   font-size: clamp(22px, 2.6vw, 30px);
   line-height: 1.4;
   max-width: 640px;
-  margin-top: 44px;
+  margin-top: 36px;
 }
 .statement em { font-style: italic; color: var(--rose-deep); }
 .arc {
