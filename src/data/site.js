@@ -1,4 +1,4 @@
-// DRAFT: Raagan to review the `why` lines and the toolbox groups.
+// `why` lines for ctrld and Twelvestrings are Raagan's own words; the Seri line was approved as drafted.
 
 export const featured = [
   {
@@ -8,7 +8,7 @@ export const featured = [
     kind: 'ctrld',
     blurb:
       'A wallet that helps people keep the financial promises they make to themselves, with spending pacts, stakes, and trusted accountability before money moves.',
-    why: 'Built because money apps track what you did, not what you meant to do.',
+    why: 'Built because budget apps only tell you what happened. ctrld checks you before the money leaves.',
     tags: ['Product', 'UI/UX', 'Mobile'],
     links: [
       { label: 'Discover ctrld', href: 'https://tryctrld.xyz/', external: true },
@@ -22,7 +22,7 @@ export const featured = [
     kind: 'strings',
     blurb:
       'Browser-based guitar practice with live pitch detection, an interactive fretboard, and real-time note sharing over WebSockets.',
-    why: 'Built because practice tools felt like homework, and I wanted one that felt like playing.',
+    why: "Built because I wanted to play a guitar game with a friend and couldn't find one, so I built my own.",
     tags: ['Rust', 'React', 'Web Audio', 'WebSockets'],
     links: [
       { label: 'Visit', href: 'https://twelvestrings.xyz', external: true },
