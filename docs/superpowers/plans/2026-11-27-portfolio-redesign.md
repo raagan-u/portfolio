@@ -2,6 +2,15 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
+> **Status: shipped.** This plan was implemented on `main`. It was then extended in conversation, so the final site differs from the tasks below in these ways:
+> - "How I work" became **"What I've worked with"** (`WorkedWith.vue`): grouped chips, every item with an icon (`src/assets/tech/`), plus Design & product and Exploring for fun groups.
+> - The name is Satoshi **Bold 700**, with a letter-by-letter entrance, a wave every 8s, and a **language switcher** (`src/data/languages.js`, clicks, alphabetical, "* languages I know").
+> - The nav is sticky, shows "Currently at Garden Finance", highlights the active section, and a **scroll progress line** was added (`ScrollProgress.vue`, `useScrollSpy.js`).
+> - **Motion** was added across the page, with a route fade in `App.vue`.
+> - **SimplMempl** was added to More work; its order starts with Particle-PartiSync, then zAppIt.
+> - The "Built because…" lines for ctrld and Twelvestrings are now Raagan's own words. The About bio is still the drafted version.
+> - Verification was by build and browser only; no test framework was added.
+
 **Goal:** Replace the terminal-style home/about/projects with one calm, scrolling "product builder" page in blush-and-cocoa, leaving FroMH untouched.
 
 **Architecture:** `/` renders a new `Home.vue` that composes small section components. Content lives in one data module. A tiny `useReveal` composable handles scroll fade-ins. Global tokens in `style.css` are replaced; FroMH keeps its own scoped tokens and fonts. The old About/Projects pages, dark mode and typing composable are deleted.
