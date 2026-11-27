@@ -3,7 +3,7 @@ import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
 import { languages, DEFAULT_LANG, preloadLanguageFonts, splitGraphemes } from '../data/languages';
 
 // The name arrives letter by letter, then a soft wave passes through it every WAVE_EVERY_MS.
-// Hovering a language glyph re-renders the name in that language.
+// Clicking a language glyph re-renders the name in that language.
 const WAVE_EVERY_MS = 8000;
 const STEP = 0.07;
 
@@ -30,15 +30,6 @@ const setLang = (i) => {
   if (!entered.value) return;
   fresh.value = true;
   timers.push(setTimeout(() => { fresh.value = false; }, 1100 + letters.value.length * STEP * 1000));
-};
-
-const resetLang = () => setLang(DEFAULT_LANG);
-// Touch keeps the chosen language until another glyph (or English) is tapped; only a mouse leaving resets it.
-const onPointerLeave = (e) => {
-  if (e.pointerType === 'mouse') resetLang();
-};
-const onFocusOut = (e) => {
-  if (!e.currentTarget.contains(e.relatedTarget)) resetLang();
 };
 
 onMounted(() => {
@@ -78,7 +69,8 @@ onBeforeUnmount(() => {
       >{{ ch }}</span></span>
     </h1>
 
-    <ul class="langs a" style="--d: 0.9s" aria-label="Show my name in another language" @pointerleave="onPointerLeave" @focusout="onFocusOut">
+    <div class="langs-row a" style="--d: 0.9s">
+    <ul class="langs" style="--d: 0.9s" aria-label="Show my name in another language">
       <li v-for="(lang, i) in languages" :key="lang.code">
         <button
           type="button"
@@ -88,12 +80,12 @@ onBeforeUnmount(() => {
           :aria-label="`Show my name in ${lang.name}`"
           :aria-pressed="current === i"
           :style="lang.font ? { fontFamily: `'${lang.font}', var(--font-sans)` } : {}"
-          @pointerenter="setLang(i)"
-          @focus="setLang(i)"
           @click="setLang(i)"
         >{{ lang.glyph }}</button>
       </li>
     </ul>
+    <p class="langs-note"><span aria-hidden="true">*</span> languages I speak</p>
+    </div>
 
     <p class="statement a" style="--d: 0.55s">
       I build products that <em>mean</em> something to the people they're for, from the first
@@ -143,7 +135,9 @@ onBeforeUnmount(() => {
   0%, 100% { transform: none; }
   40% { transform: translateY(-0.06em); }
 }
-.langs { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.langs-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-top: 22px; }
+.langs { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.langs-note { font-size: 11px; letter-spacing: 0.04em; color: var(--muted); }
 .lang {
   width: 34px;
   height: 34px;
@@ -157,7 +151,7 @@ onBeforeUnmount(() => {
   cursor: pointer;
   transition: color 0.25s, border-color 0.25s, background 0.25s, transform 0.4s var(--ease);
 }
-.lang:hover, .lang:focus-visible { color: var(--ink); border-color: var(--rose); transform: translateY(-2px); }
+.lang:hover { color: var(--ink); border-color: var(--rose); transform: translateY(-2px); }
 .lang.on { color: var(--bg); background: var(--rose-deep); border-color: var(--rose-deep); }
 .statement {
   font-family: var(--font-display);
