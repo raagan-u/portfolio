@@ -11,7 +11,7 @@ defineProps({ kind: { type: String, required: true } });
     </div>
 
     <template v-else-if="kind === 'strings'">
-      <span v-for="(top, i) in [34, 42, 50, 58, 66]" :key="top" class="ln" :style="{ top: top + '%', '--i': i }"></span>
+      <span v-for="(top, i) in [28, 36, 44, 52, 60, 68]" :key="top" class="ln" :style="{ top: top + '%', '--i': i }"></span>
       <div class="xii">XII</div>
     </template>
 
